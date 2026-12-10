@@ -6,143 +6,36 @@
 <title>CAUSALITY v0.1 — Planetary Simulation</title>
 <style>
   :root {
-    --bg: #070b14;
-    --panel: #0e1525;
-    --panel-border: #1e2d4a;
-    --accent: #38bdf8;
-    --accent-glow: rgba(56, 189, 248, 0.25);
-    --text: #e2e8f0;
-    --muted: #64748b;
-    --danger: #f43f5e;
-    --warn: #f59e0b;
-    --ok: #10b981;
+    --bg: #070b14; --panel: #0e1525; --panel-border: #1e2d4a;
+    --accent: #38bdf8; --accent-glow: rgba(56, 189, 248, 0.25);
+    --text: #e2e8f0; --muted: #64748b; --danger: #f43f5e; --warn: #f59e0b; --ok: #10b981;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, monospace; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    padding: 10px;
-    gap: 10px;
-  }
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--panel);
-    border: 1px solid var(--panel-border);
-    padding: 10px 14px;
-    border-radius: 10px;
-  }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; padding: 10px; gap: 10px; }
+  header { display: flex; justify-content: space-between; align-items: center; background: var(--panel); border: 1px solid var(--panel-border); padding: 10px 14px; border-radius: 10px; }
   .title { font-weight: 700; letter-spacing: 1.5px; color: var(--accent); font-size: 15px; }
   .clock { font-size: 13px; color: #fff; background: #162138; padding: 4px 10px; border-radius: 6px; border: 1px solid #263859; }
-
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  @media (min-width: 820px) {
-    .grid { grid-template-columns: 320px 1fr 320px; }
-  }
-
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--panel-border);
-    border-radius: 10px;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .card-title {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  /* Planet Viewport */
-  .planet-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    padding: 8px 0;
-  }
-  canvas {
-    width: 190px;
-    height: 190px;
-    border-radius: 50%;
-    box-shadow: 0 0 35px var(--accent-glow);
-  }
-  .planet-status {
-    margin-top: 8px;
-    font-size: 12px;
-    color: var(--accent);
-    text-align: center;
-  }
-
-  /* Bars */
+  .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 820px) { .grid { grid-template-columns: 320px 1fr 320px; } }
+  .card { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .card-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  .planet-box { display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 8px 0; }
+  canvas { width: 190px; height: 190px; border-radius: 50%; box-shadow: 0 0 35px var(--accent-glow); }
+  .planet-status { margin-top: 8px; font-size: 12px; color: var(--accent); text-align: center; }
   .stat-row { display: flex; flex-direction: column; gap: 4px; }
   .stat-head { display: flex; justify-content: space-between; font-size: 12px; }
   .bar-bg { height: 7px; background: #162033; border-radius: 4px; overflow: hidden; }
   .bar-fill { height: 100%; transition: width 0.25s ease, background 0.25s ease; }
-
-  /* Controls */
   .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
-  button {
-    background: #162238;
-    color: var(--text);
-    border: 1px solid #293d63;
-    padding: 7px 10px;
-    border-radius: 6px;
-    font-size: 12px;
-    cursor: pointer;
-    flex: 1;
-    min-width: 60px;
-    transition: 0.15s;
-  }
+  button { background: #162238; color: var(--text); border: 1px solid #293d63; padding: 7px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; flex: 1; min-width: 60px; transition: 0.15s; }
   button:active { transform: scale(0.97); }
   button.active { background: var(--accent); color: #040811; font-weight: 700; border-color: var(--accent); }
   button.primary { background: rgba(56, 189, 248, 0.15); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-
-  /* Event Creator */
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .field { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--muted); }
-  select, input[type="range"] {
-    background: #131d31;
-    color: var(--text);
-    border: 1px solid #263859;
-    padding: 6px;
-    border-radius: 6px;
-    font-size: 12px;
-    width: 100%;
-  }
-
-  /* Lists */
-  .scroll-list {
-    max-height: 210px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding-right: 4px;
-  }
-  .item {
-    background: #111a2e;
-    border-left: 3px solid var(--accent);
-    padding: 7px 9px;
-    border-radius: 5px;
-    font-size: 11.5px;
-    line-height: 1.4;
-  }
+  select, input[type="range"] { background: #131d31; color: var(--text); border: 1px solid #263859; padding: 6px; border-radius: 6px; font-size: 12px; width: 100%; }
+  .scroll-list { max-height: 210px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
+  .item { background: #111a2e; border-left: 3px solid var(--accent); padding: 7px 9px; border-radius: 5px; font-size: 11.5px; line-height: 1.4; }
   .item.warn { border-left-color: var(--warn); }
   .item.danger { border-left-color: var(--danger); }
   .item-meta { font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 2px; }
@@ -150,14 +43,11 @@
 </style>
 </head>
 <body>
-
 <header>
   <div class="title">CAUSALITY <span style="font-size:10px;opacity:0.7">v0.1</span></div>
   <div class="clock" id="clockDisplay">Năm: 0</div>
 </header>
-
 <div class="grid">
-  <!-- CỘT 1: HÀNH TINH & THÔNG SỐ -->
   <div class="card">
     <div class="card-title"><span>Trạng thái Hành tinh</span><span id="eraTag">Sơ khai</span></div>
     <div class="planet-box">
@@ -166,8 +56,6 @@
     </div>
     <div id="statsContainer" style="display:flex;flex-direction:column;gap:9px;"></div>
   </div>
-
-  <!-- CỘT 2: THỜI GIAN & KHỞI TẠO NGUYÊN NHÂN -->
   <div class="card">
     <div class="card-title"><span>Điều khiển Thời gian</span><span id="speedStatus">TẠM DỪNG</span></div>
     <div class="btn-group" id="speedBtns">
@@ -183,152 +71,76 @@
       <button onclick="UIController.skipYears(10000)">+10k năm</button>
       <button onclick="UIController.skipYears(1000000)">+1M năm</button>
     </div>
-    <label class="toggle-row">
-      <input type="checkbox" id="autoPauseCheck" checked> Tự động dừng khi có đại biến cố nhân quả
-    </label>
-
+    <label class="toggle-row"><input type="checkbox" id="autoPauseCheck" checked> Tự động dừng khi có đại biến cố nhân quả</label>
     <hr style="border:0;border-top:1px solid var(--panel-border);margin:4px 0;">
-
     <div class="card-title"><span>Khởi tạo Nguyên nhân Tự nhiên</span></div>
-    <div class="field">
-      <label>Loại sự kiện</label>
-      <select id="eventTypeSelect"></select>
-    </div>
+    <div class="field"><label>Loại sự kiện</label><select id="eventTypeSelect"></select></div>
     <div class="form-grid">
-      <div class="field">
-        <label>Cường độ: <span id="valIntensity">50</span>%</label>
-        <input type="range" id="inpIntensity" min="10" max="100" value="50">
+      <div class="field"><label>Cường độ: <span id="valIntensity">50</span>%</label><input type="range" id="inpIntensity" min="10" max="100" value="50"></div>
+      <div class="field"><label>Phạm vi: <span id="valScope">50</span>%</label><input type="range" id="inpScope" min="10" max="100" value="50"></div>
+      <div class="field"><label>Thời gian tồn tại (năm)</label>
+        <select id="inpDuration"><option value="1">1 năm (Tức thời)</option><option value="10" selected>10 năm</option><option value="100">100 năm</option><option value="1000">1.000 năm</option></select>
       </div>
-      <div class="field">
-        <label>Phạm vi: <span id="valScope">50</span>%</label>
-        <input type="range" id="inpScope" min="10" max="100" value="50">
-      </div>
-      <div class="field">
-        <label>Thời gian tồn tại (năm)</label>
-        <select id="inpDuration">
-          <option value="1">1 năm (Tức thời)</option>
-          <option value="10" selected>10 năm</option>
-          <option value="100">100 năm</option>
-          <option value="1000">1.000 năm</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Độ trễ kích hoạt (năm)</label>
-        <select id="inpDelay">
-          <option value="5">Sau 5 năm</option>
-          <option value="50" selected>Sau 50 năm</option>
-          <option value="500">Sau 500 năm</option>
-          <option value="5000">Sau 5.000 năm</option>
-        </select>
+      <div class="field"><label>Độ trễ kích hoạt (năm)</label>
+        <select id="inpDelay"><option value="5">Sau 5 năm</option><option value="50" selected>Sau 50 năm</option><option value="500">Sau 500 năm</option><option value="5000">Sau 5.000 năm</option></select>
       </div>
     </div>
     <div id="eventHint" style="font-size:11px;color:var(--muted);background:#0a101d;padding:7px;border-radius:6px;"></div>
     <button class="primary" onclick="UIController.scheduleCustomEvent()">+ Đưa sự kiện vào Hàng đợi Quỹ đạo / Khí quyển</button>
   </div>
-
-  <!-- CỘT 3: HÀNG ĐỢI & NHẬT KÝ NHÂN QUẢ -->
   <div class="card">
     <div class="card-title"><span>Hàng đợi Sự kiện</span><span id="queueCount">0</span></div>
     <div class="scroll-list" id="queueList" style="max-height:140px;"></div>
-
     <div class="card-title" style="margin-top:4px;"><span>Nhật ký Nhân quả (Cause → Effect)</span><span id="logCount">0</span></div>
     <div class="scroll-list" id="logList" style="max-height:250px;"></div>
   </div>
 </div>
-
 <script>
-/* ============================================================================
- * 1. DATA DEFINITIONS — Tách biệt dữ liệu sự kiện khỏi logic
- * ============================================================================ */
 const EVENT_DEFINITIONS = {
   Rain: {
     name: "Mưa (Rain)",
     desc: "Ngưng tụ hơi nước. Cần có lượng nước tối thiểu (>10) và nhiệt độ chưa chạm ngưỡng đóng băng cực đoan (>5).",
-    annualProb: 0.04,
-    cooldown: 15,
+    annualProb: 0.04, cooldown: 15,
     canTrigger: (s) => s.Water >= 10 && s.Temperature >= 5 && s.Temperature <= 90,
     failReason: "Khí quyển quá khô hoặc nhiệt độ quá khắc nghiệt để tạo mưa.",
-    apply: (s, factor) => ({
-      Water: +4 * factor,
-      SoilMoisture: +14 * factor,
-      Temperature: -2.5 * factor,
-      AtmosphericStability: +2 * factor
-    })
+    apply: (s, factor) => ({ Water: +4 * factor, SoilMoisture: +14 * factor, Temperature: -2.5 * factor, AtmosphericStability: +2 * factor })
   },
   Drought: {
     name: "Hạn hán (Drought)",
     desc: "Suy giảm giáng thủy kéo dài. Dễ xảy ra khi nhiệt độ cao (>45) và khí quyển bất ổn.",
-    annualProb: 0.025,
-    cooldown: 30,
+    annualProb: 0.025, cooldown: 30,
     canTrigger: (s) => s.Temperature >= 35,
     failReason: "Nhiệt độ hành tinh quá thấp để hình thành hạn hán.",
-    apply: (s, factor) => ({
-      SoilMoisture: -18 * factor,
-      Water: -6 * factor,
-      Temperature: +3.5 * factor,
-      AtmosphericStability: -3 * factor
-    })
+    apply: (s, factor) => ({ SoilMoisture: -18 * factor, Water: -6 * factor, Temperature: +3.5 * factor, AtmosphericStability: -3 * factor })
   },
   Storm: {
     name: "Bão (Storm)",
     desc: "Giải phóng năng lượng đối lưu mạnh. Yêu cầu có nước (>15) và chênh lệch năng lượng khí quyển.",
-    annualProb: 0.03,
-    cooldown: 20,
+    annualProb: 0.03, cooldown: 20,
     canTrigger: (s) => s.Water >= 15 && s.Temperature >= 15,
     failReason: "Thiếu hơi nước hoặc nhiệt năng để duy trì xoáy thuận.",
-    apply: (s, factor) => ({
-      AtmosphericStability: -14 * factor,
-      SoilMoisture: +9 * factor,
-      Water: +2 * factor,
-      Temperature: -1.5 * factor
-    })
+    apply: (s, factor) => ({ AtmosphericStability: -14 * factor, SoilMoisture: +9 * factor, Water: +2 * factor, Temperature: -1.5 * factor })
   },
   VolcanicEruption: {
     name: "Núi lửa phun trào (Volcanic Eruption)",
     desc: "Phun trào vật chất từ lớp phủ. Bơm khí nhà kính, tro bụi và làm tiêu hao oxy tự do.",
-    annualProb: 0.008,
-    cooldown: 80,
-    canTrigger: (s) => true,
-    failReason: "",
-    apply: (s, factor) => ({
-      Temperature: +8 * factor,
-      AtmosphericStability: -16 * factor,
-      Oxygen: -5 * factor,
-      Water: -2 * factor
-    })
+    annualProb: 0.008, cooldown: 80,
+    canTrigger: (s) => true, failReason: "",
+    apply: (s, factor) => ({ Temperature: +8 * factor, AtmosphericStability: -16 * factor, Oxygen: -5 * factor, Water: -2 * factor })
   },
   MeteorImpact: {
     name: "Thiên thạch va chạm (Meteor Impact)",
     desc: "Va chạm động năng cực lớn. Gây mùa đông va chạm, phá vỡ ổn định khí quyển, có thể mang theo băng nước.",
-    annualProb: 0.0005,
-    cooldown: 500,
-    canTrigger: (s) => true,
-    failReason: "",
-    apply: (s, factor) => ({
-      Temperature: -15 * factor,
-      AtmosphericStability: -28 * factor,
-      Oxygen: -10 * factor,
-      Water: +5 * factor,
-      SoilMoisture: -8 * factor
-    })
+    annualProb: 0.0005, cooldown: 500,
+    canTrigger: (s) => true, failReason: "",
+    apply: (s, factor) => ({ Temperature: -15 * factor, AtmosphericStability: -28 * factor, Oxygen: -10 * factor, Water: +5 * factor, SoilMoisture: -8 * factor })
   }
 };
 
-/* ============================================================================
- * 2. WORLD STATE — Lưu trữ 5 biến trạng thái & thời gian
- * ============================================================================ */
 const WorldState = {
   year: 0,
-  vars: {
-    Temperature: 42,
-    Water: 28,
-    Oxygen: 8,
-    AtmosphericStability: 65,
-    SoilMoisture: 22
-  },
-  clamp(v) {
-    return Math.max(0, Math.min(100, v));
-  },
+  vars: { Temperature: 42, Water: 28, Oxygen: 8, AtmosphericStability: 65, SoilMoisture: 22 },
+  clamp(v) { return Math.max(0, Math.min(100, v)); },
   applyDeltas(deltas) {
     const actualChanges = {};
     for (const [key, delta] of Object.entries(deltas)) {
@@ -336,273 +148,154 @@ const WorldState = {
       const prev = this.vars[key];
       const next = this.clamp(prev + delta);
       const diff = next - prev;
-      if (Math.abs(diff) >= 0.01) {
-        this.vars[key] = next;
-        actualChanges[key] = diff;
-      }
+      if (Math.abs(diff) >= 0.01) { this.vars[key] = next; actualChanges[key] = diff; }
     }
     return actualChanges;
   }
 };
 
-/* ============================================================================
- * 3. HISTORY LOG — Ghi nhận chuỗi nhân quả & kiểm soát tự động dừng
- * ============================================================================ */
 const HistoryLog = {
-  entries: [],
-  maxEntries: 80,
+  entries: [], maxEntries: 80,
   add(year, title, cause, changes = {}, severity = "normal") {
-    const changeStr = Object.entries(changes)
-      .map(([k, v]) => `${this.shortName(k)} ${v > 0 ? "+" : ""}${v.toFixed(1)}`)
-      .join(" | ");
-
-    this.entries.unshift({
-      year: Math.floor(year),
-      title,
-      cause,
-      changeStr,
-      severity
-    });
+    const changeStr = Object.entries(changes).map(([k, v]) => `${this.shortName(k)} ${v > 0 ? "+" : ""}${v.toFixed(1)}`).join(" | ");
+    this.entries.unshift({ year: Math.floor(year), title, cause, changeStr, severity });
     if (this.entries.length > this.maxEntries) this.entries.pop();
-
-    if (severity === "danger" && UIController.isAutoPauseEnabled()) {
-      TimeSystem.setSpeed(0);
-    }
+    if (severity === "danger" && UIController.isAutoPauseEnabled()) TimeSystem.setSpeed(0);
   },
   shortName(k) {
-    const map = {
-      Temperature: "Nhiệt",
-      Water: "Nước",
-      Oxygen: "O₂",
-      AtmosphericStability: "Khí quyển",
-      SoilMoisture: "Độ ẩm đất"
-    };
-    return map[k] || k;
+    return ({ Temperature: "Nhiệt", Water: "Nước", Oxygen: "O₂", AtmosphericStability: "Khí quyển", SoilMoisture: "Độ ẩm đất" })[k] || k;
   }
 };
 
-/* ============================================================================
- * 4. CAUSAL RULES — Quy tắc nhân quả liên biến (không hard-code kịch bản)
- * ============================================================================ */
 const CausalRules = {
   cooldowns: {},
-
   evaluate(year, dt) {
     const s = WorldState.vars;
     const dtScale = Math.min(dt, 50) / 10;
-
     const evapRate = ((s.Temperature - 45) / 100) * 1.4 * dtScale;
     const soilTarget = s.Water * 0.85 - Math.max(0, s.Temperature - 50) * 0.4;
     const soilDrift = (soilTarget - s.SoilMoisture) * 0.06 * dtScale;
     const atmoRecovery = ((70 - s.AtmosphericStability) * 0.025) * dtScale;
     const oxygenDrift = (s.Water > 30 && s.Oxygen < 21 ? 0.04 : -0.01) * dtScale;
 
-    WorldState.applyDeltas({
-      Water: -evapRate,
-      SoilMoisture: soilDrift,
-      AtmosphericStability: atmoRecovery,
-      Oxygen: oxygenDrift
-    });
+    WorldState.applyDeltas({ Water: -evapRate, SoilMoisture: soilDrift, AtmosphericStability: atmoRecovery, Oxygen: oxygenDrift });
 
     this.checkRule(year, "evap_condensation", s.Temperature > 68 && s.Water > 45, 120, () => {
       const diff = WorldState.applyDeltas({ AtmosphericStability: -10, Water: -4 });
-      HistoryLog.add(year, "Bốc hơi cực đoan gây nhiễu loạn khí quyển",
-        "Nguyên nhân: Nhiệt độ cao (>68) kết hợp lượng nước lớn (>45)", diff, "warn");
+      HistoryLog.add(year, "Bốc hơi cực đoan gây nhiễu loạn khí quyển", "Nguyên nhân: Nhiệt độ cao (>68) kết hợp lượng nước lớn (>45)", diff, "warn");
     });
-
     this.checkRule(year, "ice_albedo", s.Temperature < 18 && s.Water > 25, 150, () => {
       const diff = WorldState.applyDeltas({ Temperature: -5, SoilMoisture: -8 });
-      HistoryLog.add(year, "Hiệu ứng phản xạ băng tuyết (Ice-Albedo)",
-        "Nguyên nhân: Nhiệt độ giảm sâu (<18) đóng băng bề mặt nước", diff, "warn");
+      HistoryLog.add(year, "Hiệu ứng phản xạ băng tuyết (Ice-Albedo)", "Nguyên nhân: Nhiệt độ giảm sâu (<18) đóng băng bề mặt nước", diff, "warn");
     });
-
     this.checkRule(year, "atmo_collapse", s.AtmosphericStability < 20, 200, () => {
       const diff = WorldState.applyDeltas({ Temperature: +6, Oxygen: -4, SoilMoisture: -6 });
-      HistoryLog.add(year, "Khí quyển mất ổn định nghiêm trọng",
-        "Nguyên nhân: Độ ổn định khí quyển rơi xuống dưới ngưỡng 20", diff, "danger");
+      HistoryLog.add(year, "Khí quyển mất ổn định nghiêm trọng", "Nguyên nhân: Độ ổn định khí quyển rơi xuống dưới ngưỡng 20", diff, "danger");
     });
-
     this.checkRule(year, "runaway_greenhouse", s.Temperature > 85 && s.AtmosphericStability < 35, 250, () => {
       const diff = WorldState.applyDeltas({ Water: -12, SoilMoisture: -15, Temperature: +4 });
-      HistoryLog.add(year, "Hiệu ứng nhà kính mất kiểm soát",
-        "Nguyên nhân: Nhiệt độ >85 và khí quyển bất ổn làm bay hơi đại dương", diff, "danger");
+      HistoryLog.add(year, "Hiệu ứng nhà kính mất kiểm soát", "Nguyên nhân: Nhiệt độ >85 và khí quyển bất ổn làm bay hơi đại dương", diff, "danger");
     });
-
     this.checkRule(year, "arid_desertification", s.SoilMoisture < 10 && s.Water < 15, 180, () => {
       const diff = WorldState.applyDeltas({ Temperature: +4, AtmosphericStability: -5 });
-      HistoryLog.add(year, "Sa mạc hóa toàn bề mặt",
-        "Nguyên nhân: Độ ẩm đất (<10) và lượng nước (<15) cạn kiệt", diff, "warn");
+      HistoryLog.add(year, "Sa mạc hóa toàn bề mặt", "Nguyên nhân: Độ ẩm đất (<10) và lượng nước (<15) cạn kiệt", diff, "warn");
     });
   },
-
   checkRule(year, id, condition, cooldownYears, action) {
     if (!condition) return;
     const last = this.cooldowns[id] ?? -Infinity;
-    if (year - last >= cooldownYears) {
-      this.cooldowns[id] = year;
-      action();
-    }
+    if (year - last >= cooldownYears) { this.cooldowns[id] = year; action(); }
   }
 };
-
-/* ============================================================================
- * 5. EVENT SYSTEM — Hàng đợi trễ, xác suất tích lũy & tác động sự kiện
- * ============================================================================ */
 const EventSystem = {
-  queue: [],
-  lastNaturalYear: {},
-
+  queue: [], lastNaturalYear: {},
   schedule(type, { intensity = 50, scope = 50, duration = 10, delay = 50, source = "Người chơi" }) {
     const def = EVENT_DEFINITIONS[type];
     if (!def) return;
-    this.queue.push({
-      id: Date.now() + Math.random(),
-      type,
-      name: def.name,
-      intensity,
-      scope,
-      duration,
-      triggerYear: WorldState.year + delay,
-      source
-    });
+    this.queue.push({ id: Date.now() + Math.random(), type, name: def.name, intensity, scope, duration, triggerYear: WorldState.year + delay, source });
     this.queue.sort((a, b) => a.triggerYear - b.triggerYear);
   },
-
-  getNextScheduledYear() {
-    return this.queue.length > 0 ? this.queue[0].triggerYear : Infinity;
-  },
-
+  getNextScheduledYear() { return this.queue.length > 0 ? this.queue[0].triggerYear : Infinity; },
   processScheduled(currentYear) {
     while (this.queue.length > 0 && this.queue[0].triggerYear <= currentYear) {
-      const ev = this.queue.shift();
-      this.executeEvent(ev, currentYear);
+      this.executeEvent(this.queue.shift(), currentYear);
     }
   },
-
   processNaturalEvents(year, dt) {
     if (dt <= 0) return;
     let triggeredThisStep = 0;
-    const MAX_NATURAL_PER_STEP = 1;
-
     for (const [type, def] of Object.entries(EVENT_DEFINITIONS)) {
-      if (triggeredThisStep >= MAX_NATURAL_PER_STEP) break;
+      if (triggeredThisStep >= 1) break;
       const last = this.lastNaturalYear[type] ?? -Infinity;
-      if (year - last < def.cooldown) continue;
-      if (!def.canTrigger(WorldState.vars)) continue;
-
+      if (year - last < def.cooldown || !def.canTrigger(WorldState.vars)) continue;
       let modP = def.annualProb;
       if (type === "Storm" && WorldState.vars.AtmosphericStability < 45) modP *= 2.5;
       if (type === "Drought" && WorldState.vars.Temperature > 60) modP *= 2.2;
       if (type === "Rain" && WorldState.vars.Water > 50) modP *= 1.8;
-
       const cumulativeP = 1 - Math.pow(1 - Math.min(0.95, modP), dt);
       if (Math.random() < cumulativeP) {
         this.lastNaturalYear[type] = year;
         triggeredThisStep++;
-        const intensity = Math.floor(30 + Math.random() * 55);
-        const scope = Math.floor(30 + Math.random() * 60);
         this.executeEvent({
-          type,
-          name: def.name,
-          intensity,
-          scope,
-          duration: 10,
-          source: "Tự phát từ trạng thái hành tinh"
+          type, name: def.name,
+          intensity: Math.floor(30 + Math.random() * 55),
+          scope: Math.floor(30 + Math.random() * 60),
+          duration: 10, source: "Tự phát từ trạng thái hành tinh"
         }, year);
       }
     }
   },
-
   executeEvent(ev, year) {
     const def = EVENT_DEFINITIONS[ev.type];
     if (!def.canTrigger(WorldState.vars)) {
-      HistoryLog.add(year, `[Hủy] ${ev.name}`,
-        `Không đủ điều kiện môi trường: ${def.failReason}`, {}, "normal");
+      HistoryLog.add(year, `[Hủy] ${ev.name}`, `Không đủ điều kiện môi trường: ${def.failReason}`, {}, "normal");
       return;
     }
-
     const durationFactor = 1 + Math.log10(Math.max(1, ev.duration)) * 0.35;
     const factor = (ev.intensity / 50) * (ev.scope / 50) * durationFactor;
-    const rawDeltas = def.apply(WorldState.vars, factor);
-    const actualChanges = WorldState.applyDeltas(rawDeltas);
-
+    const actualChanges = WorldState.applyDeltas(def.apply(WorldState.vars, factor));
     const isMajor = ev.type === "MeteorImpact" || ev.type === "VolcanicEruption" || ev.intensity >= 80;
-    HistoryLog.add(
-      year,
-      `${ev.name} (Cường độ ${ev.intensity}%, Phạm vi ${ev.scope}%)`,
-      `Nguồn: ${ev.source} | Tồn tại: ${ev.duration} năm`,
-      actualChanges,
-      isMajor ? "danger" : "warn"
-    );
+    HistoryLog.add(year, `${ev.name} (Cường độ ${ev.intensity}%, Phạm vi ${ev.scope}%)`, `Nguồn: ${ev.source} | Tồn tại: ${ev.duration} năm`, actualChanges, isMajor ? "danger" : "warn");
   }
 };
 
-/* ============================================================================
- * 6. SIMULATION ENGINE — Bộ máy điều phối bước nhảy thời gian
- * ============================================================================ */
 const SimulationEngine = {
   advance(totalDeltaYears) {
-    let remaining = totalDeltaYears;
-    let safetyGuard = 0;
-
+    let remaining = totalDeltaYears, safetyGuard = 0;
     while (remaining > 0.0001 && safetyGuard < 60) {
       safetyGuard++;
-      const nextEventYear = EventSystem.getNextScheduledYear();
-      const distToEvent = nextEventYear - WorldState.year;
-
-      const maxChunk = Math.max(1, totalDeltaYears / 25);
-      let step = Math.min(remaining, maxChunk);
-      if (distToEvent > 0 && distToEvent < step) {
-        step = distToEvent;
-      }
-
+      const distToEvent = EventSystem.getNextScheduledYear() - WorldState.year;
+      let step = Math.min(remaining, Math.max(1, totalDeltaYears / 25));
+      if (distToEvent > 0 && distToEvent < step) step = distToEvent;
       WorldState.year += step;
       remaining -= step;
-
       EventSystem.processScheduled(WorldState.year);
       EventSystem.processNaturalEvents(WorldState.year, step);
       CausalRules.evaluate(WorldState.year, step);
-
-      if (TimeSystem.speed === 0 && totalDeltaYears > 10 && safetyGuard > 1) {
-        break;
-      }
+      if (TimeSystem.speed === 0 && totalDeltaYears > 10 && safetyGuard > 1) break;
     }
     UIController.render();
   }
 };
 
-/* ============================================================================
- * 7. TIME SYSTEM — Tách biệt thời gian thực tế và thời gian mô phỏng
- * ============================================================================ */
 const TimeSystem = {
-  speed: 0,
-  lastFrameTime: performance.now(),
-
+  speed: 0, lastFrameTime: performance.now(),
   init() {
     const loop = (now) => {
       const realDt = (now - this.lastFrameTime) / 1000;
       this.lastFrameTime = now;
-      if (this.speed > 0) {
-        SimulationEngine.advance(realDt * this.speed);
-      }
+      if (this.speed > 0) SimulationEngine.advance(realDt * this.speed);
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
   },
-
   setSpeed(newSpeed) {
     this.speed = newSpeed;
-    document.querySelectorAll("#speedBtns button").forEach(btn => {
-      btn.classList.toggle("active", Number(btn.dataset.speed) === newSpeed);
-    });
-    document.getElementById("speedStatus").textContent =
-      newSpeed === 0 ? "TẠM DỪNG" : `ĐANG CHẠY (${newSpeed} năm/s)`;
+    document.querySelectorAll("#speedBtns button").forEach(btn => btn.classList.toggle("active", Number(btn.dataset.speed) === newSpeed));
+    document.getElementById("speedStatus").textContent = newSpeed === 0 ? "TẠM DỪNG" : `ĐANG CHẠY (${newSpeed} năm/s)`;
   }
 };
 
-/* ============================================================================
- * 8. UI CONTROLLER — Hiển thị hành tinh, thông số & tương tác người chơi
- * ============================================================================ */
 const UIController = {
   statMeta: [
     { key: "Temperature", label: "Nhiệt độ (Temperature)", color: "#f97316" },
@@ -611,184 +304,90 @@ const UIController = {
     { key: "AtmosphericStability", label: "Ổn định khí quyển", color: "#a78bfa" },
     { key: "SoilMoisture", label: "Độ ẩm đất (Soil Moisture)", color: "#eab308" }
   ],
-
   init() {
     const sel = document.getElementById("eventTypeSelect");
     for (const [key, def] of Object.entries(EVENT_DEFINITIONS)) {
       const opt = document.createElement("option");
-      opt.value = key;
-      opt.textContent = def.name;
-      sel.appendChild(opt);
+      opt.value = key; opt.textContent = def.name; sel.appendChild(opt);
     }
     sel.addEventListener("change", () => this.updateEventHint());
     this.updateEventHint();
-
-    document.getElementById("inpIntensity").addEventListener("input", e => {
-      document.getElementById("valIntensity").textContent = e.target.value;
-    });
-    document.getElementById("inpScope").addEventListener("input", e => {
-      document.getElementById("valScope").textContent = e.target.value;
-    });
-
-    document.querySelectorAll("#speedBtns button").forEach(btn => {
-      btn.addEventListener("click", () => TimeSystem.setSpeed(Number(btn.dataset.speed)));
-    });
-
-    HistoryLog.add(0, "Khởi tạo hành tinh sơ khai",
-      "Hệ thống sẵn sàng. Hãy tạo nguyên nhân hoặc cho thời gian trôi để quan sát.", {}, "normal");
+    document.getElementById("inpIntensity").addEventListener("input", e => document.getElementById("valIntensity").textContent = e.target.value);
+    document.getElementById("inpScope").addEventListener("input", e => document.getElementById("valScope").textContent = e.target.value);
+    document.querySelectorAll("#speedBtns button").forEach(btn => btn.addEventListener("click", () => TimeSystem.setSpeed(Number(btn.dataset.speed))));
+    HistoryLog.add(0, "Khởi tạo hành tinh sơ khai", "Hệ thống sẵn sàng. Hãy tạo nguyên nhân hoặc cho thời gian trôi để quan sát.", {}, "normal");
     this.render();
   },
-
-  updateEventHint() {
-    const key = document.getElementById("eventTypeSelect").value;
-    document.getElementById("eventHint").textContent = EVENT_DEFINITIONS[key].desc;
-  },
-
-  isAutoPauseEnabled() {
-    return document.getElementById("autoPauseCheck").checked;
-  },
-
-  skipYears(years) {
-    SimulationEngine.advance(years);
-  },
-
+  updateEventHint() { document.getElementById("eventHint").textContent = EVENT_DEFINITIONS[document.getElementById("eventTypeSelect").value].desc; },
+  isAutoPauseEnabled() { return document.getElementById("autoPauseCheck").checked; },
+  skipYears(years) { SimulationEngine.advance(years); },
   scheduleCustomEvent() {
     const type = document.getElementById("eventTypeSelect").value;
     const intensity = Number(document.getElementById("inpIntensity").value);
     const scope = Number(document.getElementById("inpScope").value);
     const duration = Number(document.getElementById("inpDuration").value);
     const delay = Number(document.getElementById("inpDelay").value);
-
     EventSystem.schedule(type, { intensity, scope, duration, delay, source: "Người chơi" });
-    HistoryLog.add(
-      WorldState.year,
-      `Đã lên lịch: ${EVENT_DEFINITIONS[type].name}`,
-      `Dự kiến kích hoạt sau ${delay} năm (Năm ${Math.floor(WorldState.year + delay)})`,
-      {},
-      "normal"
-    );
+    HistoryLog.add(WorldState.year, `Đã lên lịch: ${EVENT_DEFINITIONS[type].name}`, `Dự kiến kích hoạt sau ${delay} năm (Năm ${Math.floor(WorldState.year + delay)})`, {}, "normal");
     this.render();
   },
-
   formatYear(y) {
     if (y >= 1e9) return (y / 1e9).toFixed(2) + " tỷ năm";
     if (y >= 1e6) return (y / 1e6).toFixed(2) + " triệu năm";
     if (y >= 1e4) return (y / 1e3).toFixed(1) + " nghìn năm";
     return Math.floor(y).toLocaleString("vi-VN") + " năm";
   },
-
   render() {
     document.getElementById("clockDisplay").textContent = "Thời gian: " + this.formatYear(WorldState.year);
-
-    const statsEl = document.getElementById("statsContainer");
-    statsEl.innerHTML = this.statMeta.map(m => {
+    document.getElementById("statsContainer").innerHTML = this.statMeta.map(m => {
       const val = WorldState.vars[m.key];
-      return `
-        <div class="stat-row">
-          <div class="stat-head">
-            <span>${m.label}</span>
-            <span style="font-weight:700;color:${m.color}">${val.toFixed(1)}</span>
-          </div>
-          <div class="bar-bg">
-            <div class="bar-fill" style="width:${val}%;background:${m.color}"></div>
-          </div>
-        </div>
-      `;
+      return `<div class="stat-row"><div class="stat-head"><span>${m.label}</span><span style="font-weight:700;color:${m.color}">${val.toFixed(1)}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${val}%;background:${m.color}"></div></div></div>`;
     }).join("");
-
-    const qEl = document.getElementById("queueList");
     document.getElementById("queueCount").textContent = EventSystem.queue.length;
-    qEl.innerHTML = EventSystem.queue.length === 0
+    document.getElementById("queueList").innerHTML = EventSystem.queue.length === 0
       ? `<div style="font-size:11px;color:var(--muted)">Chưa có sự kiện nào đang chờ.</div>`
-      : EventSystem.queue.map(ev => `
-        <div class="item">
-          <div class="item-meta">
-            <span>${ev.name}</span>
-            <span>Còn ${Math.max(0, Math.ceil(ev.triggerYear - WorldState.year))} năm</span>
-          </div>
-          <div>Cường độ: ${ev.intensity}% | Phạm vi: ${ev.scope}% | Tồn tại: ${ev.duration}y</div>
-        </div>
-      `).join("");
-
-    const lEl = document.getElementById("logList");
+      : EventSystem.queue.map(ev => `<div class="item"><div class="item-meta"><span>${ev.name}</span><span>Còn ${Math.max(0, Math.ceil(ev.triggerYear - WorldState.year))} năm</span></div><div>Cường độ: ${ev.intensity}% | Phạm vi: ${ev.scope}% | Tồn tại: ${ev.duration}y</div></div>`).join("");
     document.getElementById("logCount").textContent = HistoryLog.entries.length;
-    lEl.innerHTML = HistoryLog.entries.map(item => `
-      <div class="item ${item.severity}">
-        <div class="item-meta">
-          <span>Năm ${this.formatYear(item.year)}</span>
-          <span>${item.changeStr}</span>
-        </div>
-        <div style="font-weight:600;color:#fff">${item.title}</div>
-        <div style="color:var(--muted);font-size:10.5px">${item.cause}</div>
-      </div>
-    `).join("");
-
+    document.getElementById("logList").innerHTML = HistoryLog.entries.map(item => `<div class="item ${item.severity}"><div class="item-meta"><span>Năm ${this.formatYear(item.year)}</span><span>${item.changeStr}</span></div><div style="font-weight:600;color:#fff">${item.title}</div><div style="color:var(--muted);font-size:10.5px">${item.cause}</div></div>`).join("");
     this.renderPlanet();
   },
-
   renderPlanet() {
-    const canvas = document.getElementById("planetCanvas");
-    const ctx = canvas.getContext("2d");
+    const canvas = document.getElementById("planetCanvas"), ctx = canvas.getContext("2d");
     const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2, r = 82;
     const { Temperature, Water, Oxygen, AtmosphericStability, SoilMoisture } = WorldState.vars;
-
     ctx.clearRect(0, 0, w, h);
-
     const atmoAlpha = Math.max(0.1, (Oxygen + AtmosphericStability) / 220);
     const atmoGrad = ctx.createRadialGradient(cx, cy, r * 0.85, cx, cy, r + 18);
     atmoGrad.addColorStop(0, `rgba(56, 189, 248, ${atmoAlpha})`);
     atmoGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
-    ctx.fillStyle = atmoGrad;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r + 18, 0, Math.PI * 2);
-    ctx.fill();
-
+    ctx.fillStyle = atmoGrad; ctx.beginPath(); ctx.arc(cx, cy, r + 18, 0, Math.PI * 2); ctx.fill();
     let baseColor = "#6b4f3a";
     if (Temperature > 72) baseColor = "#c2410c";
     else if (Temperature < 18) baseColor = "#bae6fd";
     else if (SoilMoisture > 45) baseColor = "#3f6212";
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.clip();
-
-    ctx.fillStyle = baseColor;
-    ctx.fillRect(0, 0, w, h);
-
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = baseColor; ctx.fillRect(0, 0, w, h);
     if (Water > 2) {
       const waterY = (cy + r) - (Water / 100) * (r * 2);
       ctx.fillStyle = Temperature < 12 ? "rgba(224, 242, 254, 0.88)" : "rgba(14, 165, 233, 0.82)";
       ctx.fillRect(0, waterY, w, h);
     }
-
     const cloudOpacity = (100 - AtmosphericStability) / 140 + (Water / 300);
     ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.65, cloudOpacity)})`;
-    ctx.fillRect(cx - r, cy - 28, r * 2, 10);
-    ctx.fillRect(cx - r, cy + 14, r * 2, 8);
-
+    ctx.fillRect(cx - r, cy - 28, r * 2, 10); ctx.fillRect(cx - r, cy + 14, r * 2, 8);
     const shadow = ctx.createRadialGradient(cx - 28, cy - 28, 10, cx, cy, r);
-    shadow.addColorStop(0, "rgba(255,255,255,0.12)");
-    shadow.addColorStop(0.7, "rgba(0,0,0,0.15)");
-    shadow.addColorStop(1, "rgba(0,0,0,0.75)");
-    ctx.fillStyle = shadow;
-    ctx.fillRect(0, 0, w, h);
-    ctx.restore();
-
+    shadow.addColorStop(0, "rgba(255,255,255,0.12)"); shadow.addColorStop(0.7, "rgba(0,0,0,0.15)"); shadow.addColorStop(1, "rgba(0,0,0,0.75)");
+    ctx.fillStyle = shadow; ctx.fillRect(0, 0, w, h); ctx.restore();
     let desc = "Hành tinh ôn hòa";
     if (Temperature > 75) desc = "Bề mặt nung chảy, bốc hơi mạnh";
     else if (Temperature < 15) desc = "Kỷ băng hà toàn cầu";
     else if (Water > 75) desc = "Thế giới đại dương bao phủ";
     else if (SoilMoisture < 12) desc = "Hành tinh khô cằn, bụi đá";
     else if (Oxygen > 25 && SoilMoisture > 40) desc = "Môi trường lý tưởng cho sinh quyển";
-
     document.getElementById("planetSummary").textContent = desc;
-    document.getElementById("eraTag").textContent =
-      WorldState.year < 10000 ? "Kỷ Nguyên Sơ Khai" :
-      WorldState.year < 1e6 ? "Kỷ Định Hình Khí Quyển" : "Kỷ Cổ Địa Chất";
+    document.getElementById("eraTag").textContent = WorldState.year < 10000 ? "Kỷ Nguyên Sơ Khai" : WorldState.year < 1e6 ? "Kỷ Định Hình Khí Quyển" : "Kỷ Cổ Địa Chất";
   }
 };
-
 UIController.init();
 TimeSystem.init();
 </script>
